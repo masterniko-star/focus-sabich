@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/env-log.mjs"],
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "npm run check",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
